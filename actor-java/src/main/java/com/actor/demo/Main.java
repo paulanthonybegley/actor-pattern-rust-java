@@ -205,6 +205,7 @@ public class Main {
         System.out.println("10. Deadlock prevention using CompletableFuture (unbounded)");
         System.out.println("\nDemo complete!");
         
+        Tracer.INSTANCE.close();
         System.exit(0);
     }
 }
