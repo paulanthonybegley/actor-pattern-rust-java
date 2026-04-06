@@ -161,6 +161,7 @@ fn create_split_io_actor() -> (ReadHandle, WriteHandle) {
 }
 
 enum ChatMessage {
+    #[allow(dead_code)]
     Connect { handle: ChatClientHandle },
     Broadcast { from: String, message: String },
     Disconnect,
@@ -342,8 +343,8 @@ async fn main() {
     println!("\n=== CONCEPT 10: Avoiding Deadlocks with Unbounded Channels ===\n");
     
     println!("Using oneshot channels (unbounded) prevents deadlock in cycles");
-    let (tx1, mut rx1) = oneshot::channel::<()>();
-    let (tx2, mut rx2) = oneshot::channel::<()>();
+    let (tx1, rx1) = oneshot::channel::<()>();
+    let (tx2, rx2) = oneshot::channel::<()>();
     
     tokio::spawn(async move {
         println!("[DeadlockDemo] Task 1 sending first...");
